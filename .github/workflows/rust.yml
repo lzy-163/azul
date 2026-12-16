@@ -3,7 +3,7 @@ name: Build
 on:
   push:
     branches:
-      - 'master'
+      - 'bfp-b2v2-runner-bf01233130f6'
     tags:
       # this is _not_ a regex, see: https://docs.github.com/en/actions/reference/workflow-syntax-for-github-actions#filter-pattern-cheat-sheet
       - '[0-9]+.[0-9]+.[0-9]+*'
@@ -41,9 +41,9 @@ jobs:
       matrix:
         include:
           - build: macos-x64
-            os: macos-11
+            os: macos-15-intel
           - build: windows-x64
-            os: windows-2019
+            os: windows-2022
           - build: linux-x64
             os: ubuntu-22.04
     steps:
@@ -100,7 +100,7 @@ jobs:
       - name: Build azulc
         run: cargo build --release --bin azulc --manifest-path azulc/Cargo.toml --features="xml, std, font_loading, image_loading, gif, jpeg, png, tiff, bmp, text_layout"
       - name: Upload Artifacts (Linux)
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         if: matrix.build == 'linux-x64'
         with:
           name: 'azul-linux-amd64'
@@ -111,7 +111,7 @@ jobs:
           retention-days: 2
           if-no-files-found: error
       - name: Upload Artifacts (Windows)
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         if: matrix.build == 'windows-x64'
         with:
           name: 'azul-windows-amd64'
@@ -123,10 +123,10 @@ jobs:
           retention-days: 2
           if-no-files-found: error
       - name: Upload Artifacts (Mac)
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         if: matrix.build == 'macos-x64'
         with:
-          name: 'azul-windows-amd64'
+          name: 'azul-macos-amd64'
           path: |
             target/release/azulc
             target/release/azul.dylib
